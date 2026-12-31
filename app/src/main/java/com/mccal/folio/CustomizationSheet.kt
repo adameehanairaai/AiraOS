@@ -268,6 +268,18 @@ internal fun CustomizationSheet(state: LauncherState, initiallyWide: Boolean, mo
                     // Only the sidebar has an open page to mark; on the phone the rows are just places to go.
                     val pick = { row: CustomizationPage -> if (sidebar) selected == row else null }
                     SheetGroup {
+                        TweakRow(Icons.Rounded.Info, FolioColors.Value.CyanLight, "AiraOS Settings & About", "customization-airaos-settings",
+                            "v1.0") {
+                            sheetContext.startActivity(android.content.Intent(sheetContext, AiraSettingsActivity::class.java)
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                        }
+                        MenuDivider()
+                        TweakRow(Icons.Rounded.Terminal, FolioColors.Value.Green, "AiraTerminal (Kali + AiraLang)", "customization-airaos-terminal") {
+                            sheetContext.startActivity(android.content.Intent(sheetContext, AiraTerminalActivity::class.java)
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                        }
+                    }
+                    SheetGroup {
                         // General holds what you open once: updates, what's new, language, help, the roadmap, credits.
                         val updateWaiting by SoftwareUpdate.status.collectAsStateWithLifecycle()
                         TweakRow(Icons.Rounded.Settings, FolioColors.Value.Gray, stringResource(R.string.general), "customization-general",
@@ -959,6 +971,13 @@ internal fun CustomizationSheet(state: LauncherState, initiallyWide: Boolean, mo
                 CustomizationPage.GENERAL -> {
                     val generalContext = androidx.compose.ui.platform.LocalContext.current
                     SheetGroup {
+                        TweakRow(Icons.Rounded.Info, FolioColors.Value.CyanLight, "About AiraOS", "customization-general-about-airaos",
+                            "1.0") {
+                            generalContext.startActivity(android.content.Intent(generalContext, AiraSettingsActivity::class.java)
+                                .putExtra("open_about", true)
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                        }
+                        MenuDivider()
                         val updateStatus by SoftwareUpdate.status.collectAsStateWithLifecycle()
                         TweakRow(Icons.Rounded.SystemUpdate, FolioColors.Value.Gray, stringResource(R.string.software_update), "customization-software-update",
                             if (updateStatus is SoftwareUpdate.Status.Available) "1" else null) { onPage(CustomizationPage.SOFTWARE_UPDATE) }

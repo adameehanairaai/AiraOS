@@ -64,15 +64,16 @@ class AiraSettingsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val startAbout = intent?.getBooleanExtra("open_about", false) == true
         setContent {
-            AiraSettingsRoot(onClose = { finish() })
+            AiraSettingsRoot(initialShowAbout = startAbout, onClose = { finish() })
         }
     }
 }
 
 @Composable
-private fun AiraSettingsRoot(onClose: () -> Unit) {
-    var showAbout by remember { mutableStateOf(false) }
+private fun AiraSettingsRoot(initialShowAbout: Boolean = false, onClose: () -> Unit) {
+    var showAbout by remember { mutableStateOf(initialShowAbout) }
     if (showAbout) {
         AboutAiraOSScreen(onBack = { showAbout = false })
     } else {
