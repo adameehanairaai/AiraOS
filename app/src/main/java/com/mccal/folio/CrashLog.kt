@@ -34,11 +34,11 @@ internal object CrashLog {
         val info = runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull()
         val version = info?.versionName
         // The version code and whether this is a release build name the exact build: a crash's obfuscated stack can only be read
-        // against that build's mapping, and the Folio Dev chip (build number, branch, commit) names a test build.
+        // against that build's mapping, and the AiraOS Dev chip (build number, branch, commit) names a test build.
         val kind = if (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0) "debuggable" else "release"
         // Every line here is read while Folio is crashing, so none may be the reason a report is lost: a failed read leaves its part out.
         val dev = runCatching { DevBuild.load(context)?.let { " · ${DevBuild.chip(it)}" } }.getOrNull().orEmpty()
-        return "Folio: $version (code ${info?.longVersionCode ?: "?"}, $kind$dev)\n" +
+        return "AiraOS: $version (code ${info?.longVersionCode ?: "?"}, $kind$dev)\n" +
             "Device: ${Build.MANUFACTURER} ${Build.MODEL} (Android ${Build.VERSION.RELEASE}, API ${Build.VERSION.SDK_INT})\n" +
             "Build: ${Diagnostics.buildDisplay()}\n" +
             "Screen: ${Diagnostics.screenSummary(context)}"
@@ -53,7 +53,7 @@ internal object CrashLog {
 
     internal fun report(context: Context, threadName: String, error: Throwable, now: LocalDateTime = LocalDateTime.now()): String =
         buildString {
-            appendLine("Folio crash report")
+            appendLine("AiraOS crash report")
             appendLine("Time: ${now.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME)}")
             appendLine(environment(context))
             appendLine("Thread: $threadName")
@@ -82,7 +82,7 @@ internal object CrashLog {
 
     /** Share sheet with the report text, so you choose where it goes. */
     fun shareIntent(file: File): Intent = Intent.createChooser(
-        Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "Folio crash report")
+        Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "AiraOS crash report")
             .putExtra(Intent.EXTRA_TEXT, file.readText().take(60_000)), "Share crash report")
 }
 

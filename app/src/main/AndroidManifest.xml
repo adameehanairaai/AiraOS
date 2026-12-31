@@ -228,8 +228,20 @@
             android:name=".AiraSettingsActivity"
             android:exported="true"
             android:label="AiraOS Settings"
-            android:icon="@mipmap/ic_launcher"
+            android:icon="@mipmap/ic_settings_aira"
             android:theme="@style/Theme.Duo">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".AiraAiActivity"
+            android:exported="true"
+            android:label="AiraAI"
+            android:icon="@mipmap/ic_launcher"
+            android:theme="@style/Theme.Duo"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

@@ -57,11 +57,11 @@ internal data class FailureSummary(val kind: Kind, val whenText: String?, val re
             fun value(vararg prefixes: String) = lines.firstNotNullOfOrNull { line -> prefixes.firstOrNull { line.startsWith(it) }?.let { line.removePrefix(it).trim() } }
             val first = lines.firstOrNull().orEmpty()
             val kind = when {
-                first == "Folio crash report" -> Kind.CRASH
+                first == "AiraOS crash report" -> Kind.CRASH
                 first.startsWith("Phone restarted") -> Kind.RESTART
                 else -> EXITS.entries.firstOrNull { first == "Folio ${Diagnostics.label(it.key)}" }?.value ?: Kind.OTHER
             }
-            val whenText = value("Time:", "When:", "Folio last seen:")?.substringBefore(';')?.take(16)
+            val whenText = value("Time:", "When:", "AiraOS last seen:")?.substringBefore(';')?.take(16)
             val reason = when (kind) {
                 // The error's class only: its message can hold anything, and the full report is the place for that.
                 Kind.CRASH -> (value("Error:") ?: lines.firstOrNull { OLD_ERROR.containsMatchIn(it) }?.substringBefore(':'))?.trim()?.take(120)
@@ -78,7 +78,7 @@ internal data class FailureSummary(val kind: Kind, val whenText: String?, val re
 
 /** Share sheet with only the summary text, so what the user read is all that leaves. */
 internal fun failureSummaryShareIntent(text: String): Intent = Intent.createChooser(
-    Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "Folio failure summary").putExtra(Intent.EXTRA_TEXT, text), "Share failure summary") // english-only
+    Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "AiraOS failure summary").putExtra(Intent.EXTRA_TEXT, text), "Share failure summary") // english-only
 
 /** Failures of one kind and reason, counted. [latest] is the newest of them. */
 internal data class FailureGroup(val kind: FailureSummary.Kind, val reason: String?, val count: Int, val latest: String?)

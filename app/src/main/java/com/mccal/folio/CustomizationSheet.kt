@@ -278,6 +278,11 @@ internal fun CustomizationSheet(state: LauncherState, initiallyWide: Boolean, mo
                             sheetContext.startActivity(android.content.Intent(sheetContext, AiraTerminalActivity::class.java)
                                 .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
                         }
+                        MenuDivider()
+                        TweakRow(Icons.Rounded.AutoAwesome, FolioColors.Value.Purple, "AiraAI Assistant", "customization-airaos-ai") {
+                            sheetContext.startActivity(android.content.Intent(sheetContext, AiraAiActivity::class.java)
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                        }
                     }
                     SheetGroup {
                         // General holds what you open once: updates, what's new, language, help, the roadmap, credits.
@@ -1008,16 +1013,9 @@ internal fun CustomizationSheet(state: LauncherState, initiallyWide: Boolean, mo
                     }
                     SheetGroup {
                         TweakRow(Icons.Rounded.HelpOutline, FolioColors.Value.Blue, stringResource(R.string.help), "customization-help") { onPage(CustomizationPage.HELP) }
-                        MenuDivider()
-                        TweakRow(Icons.Rounded.Map, FolioColors.Value.Indigo, stringResource(R.string.roadmap), "customization-coming-soon") { onPage(CustomizationPage.COMING_SOON) }
-                        MenuDivider()
-                        TweakRow(Icons.Rounded.Favorite, FolioColors.Value.Red, stringResource(R.string.credits), "customization-credits") { onPage(CustomizationPage.CREDITS) }
                     }
-                    // Moved here from the top of Settings (the supporter's idea): what Folio may use, and how to support it.
                     SheetGroup {
                         TweakRow(Icons.Rounded.PanTool, FolioColors.Value.Blue, stringResource(R.string.privacy_permissions), "customization-permissions") { onPage(CustomizationPage.PERMISSIONS) }
-                        MenuDivider()
-                        TweakRow(Icons.Rounded.LocalCafe, 0xFFFF5E5B, stringResource(R.string.support_folio), "customization-support-folio") { onPage(CustomizationPage.SUPPORT) }
                     }
                 }
                 CustomizationPage.SUPPORT -> {

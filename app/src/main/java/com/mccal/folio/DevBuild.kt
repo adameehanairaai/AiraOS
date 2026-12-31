@@ -40,10 +40,10 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 
-/** One commit that went into a Folio Dev build. */
+/** One commit that went into a AiraOS Dev build. */
 internal data class DevCommit(val sha: String, val subject: String)
 
-/** What the build step wrote for this Folio Dev build (app/build.gradle.kts, generateDevBuildInfo). Commits are newest first. */
+/** What the build step wrote for this AiraOS Dev build (app/build.gradle.kts, generateDevBuildInfo). Commits are newest first. */
 internal data class DevBuildInfo(
     val branch: String, val sha: String, val builtAt: String, val dirty: Boolean,
     val commits: List<DevCommit>, val notes: List<String>,
@@ -57,8 +57,8 @@ internal data class DevBuildInfo(
 internal data class DevBuildSeen(val sha: String?, val branch: String?)
 
 /**
- * Folio Dev's "welcome back" page (docs/release-0.6.9-plan.md, G4). What's New is keyed to the version name, and a local
- * build keeps the same one, so it never shows on a Folio Dev install. This is keyed to the commit instead: shown once per
+ * AiraOS Dev's "welcome back" page (docs/release-0.6.9-plan.md, G4). What's New is keyed to the version name, and a local
+ * build keeps the same one, so it never shows on a AiraOS Dev install. This is keyed to the commit instead: shown once per
  * build, only when the app id ends in `.dev`, and only when the build step left its file in the APK, which release
  * builds never get.
  */
@@ -126,7 +126,7 @@ internal object DevBuild {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putStringSet(TICKS + sha, ticks.map(Int::toString).toSet()).apply()
     }
 
-    /** Which page this is: the first time Folio Dev has run here, a new build, or the same build opened again. */
+    /** Which page this is: the first time AiraOS Dev has run here, a new build, or the same build opened again. */
     enum class Kind { FIRST, NEW, REOPENED }
 
     fun kind(info: DevBuildInfo, seen: DevBuildSeen) = when (seen.sha) { null -> Kind.FIRST; info.sha -> Kind.REOPENED; else -> Kind.NEW }
@@ -162,7 +162,7 @@ internal object DevBuild {
 
     /** Text for an issue or a message: which build this is, with nothing about the person. */
     fun summary(info: DevBuildInfo): String = buildString {
-        append("Folio Dev ").append(buildLabel(info)?.let { it.lowercase() + " " } ?: "").append(info.branch).append(' ').append(info.sha).append(if (info.dirty) " (uncommitted changes)" else "")
+        append("AiraOS Dev ").append(buildLabel(info)?.let { it.lowercase() + " " } ?: "").append(info.branch).append(' ').append(info.sha).append(if (info.dirty) " (uncommitted changes)" else "")
         append(", built ").append(info.builtAt)
         if (info.beta > 0 && info.betaLines.isNotEmpty()) append(", beta ").append(info.beta).append(": ").append(info.betaLines.size).append(if (info.betaLines.size == 1) " change" else " changes")
     }
@@ -171,14 +171,14 @@ internal object DevBuild {
     const val BETA_LEAD = 5
 }
 
-/** Folio Dev's page is for the person who builds Folio, so its words stay English and are kept here, one per line, not in strings.xml. */
+/** AiraOS Dev's page is for the person who builds Folio, so its words stay English and are kept here, one per line, not in strings.xml. */
 private object DevText {
-    const val WELCOME = "Welcome to Folio Dev" // english-only
+    const val WELCOME = "Welcome to AiraOS Dev" // english-only
     const val NEW_BUILD = "New build" // english-only
     const val THIS_BUILD = "This build" // english-only
     const val WELCOME_BODY = "The amber copy of Folio for testing." // english-only
     const val REOPENED_BODY = "You are on this build now." // english-only
-    const val NEW_BODY = "Folio Dev was just replaced. Here is what is new on this phone." // english-only
+    const val NEW_BODY = "AiraOS Dev was just replaced. Here is what is new on this phone." // english-only
     const val TRY = "What to try" // english-only
     const val TRIED = "Tried" // english-only
     const val NOT_TRIED = "Not tried yet" // english-only
@@ -187,7 +187,7 @@ private object DevText {
     const val ALL_DONE = "All done" // english-only
     const val DONE = "Done" // english-only
     const val COPY = "Copy build info" // english-only
-    const val CLIP_LABEL = "Folio Dev build" // english-only
+    const val CLIP_LABEL = "AiraOS Dev build" // english-only
     fun more(n: Int) = "$n more changes" // english-only
     fun betaSoFar(n: Int) = "In beta $n so far" // english-only
     fun tried(done: Int, total: Int) = "$done of $total" // english-only

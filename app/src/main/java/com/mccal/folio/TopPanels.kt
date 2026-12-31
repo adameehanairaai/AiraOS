@@ -2559,18 +2559,25 @@ internal fun musicShape(widthDp: Float, heightDp: Float): MusicShape = when {
  */
 @Composable
 internal fun MusicWidgetCard(onEdit: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val media = IslandListenerService.media.collectAsStateWithLifecycle().value
+    val hasMediaAccess = remember(media) { IslandListenerService.hasAccess(context) }
     val artAccent = if (LocalTintOptions.current.media) rememberAccent(media?.art) else null
     // Lifted the same way MediaModule's scrubber is: raw album-art colors are often too dark to read as a thin
     // line or a bar of wave bars against the Poster's blurred backdrop.
     val accent = artAccent?.let { LocalTintOptions.current.album.of(Color(vividTint(it.toArgb()))) } ?: Color.White
-    val notPlayingLabel = stringResource(R.string.not_playing)
+    val notPlayingLabel = if (!hasMediaAccess) "Tap to Enable Media Access" else stringResource(R.string.not_playing)
     val playingLabel = stringResource(R.string.playing)
     val pausedLabel = stringResource(R.string.paused)
     BoxWithConstraints(Modifier.fillMaxSize().clip(RoundedCornerShape(FolioRadius.PANEL.dp))
-        // Tappable either way: empty, it opens widget options the same as every other built-in widget does when
-        // there's nothing to show. It used to do nothing at all when nothing was playing.
-        .background(FolioGlass.module).clickable(onClick = onEdit)
+        // Tappable either way: if Notification/Media Access isn't granted yet, open it directly so songs appear!
+        .background(FolioGlass.module).clickable {
+            if (media == null && !IslandListenerService.hasAccess(context)) {
+                runCatching { context.startActivity(IslandListenerService.accessSettingsIntent(context)) }
+            } else {
+                onEdit()
+            }
+        }
         .semantics(mergeDescendants = true) {
             contentDescription = media?.let { "${it.title}${it.subtitle?.let { s -> ", $s" } ?: ""}, ${if (it.playing) playingLabel else pausedLabel}" } ?: notPlayingLabel
         }) {

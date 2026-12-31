@@ -20,7 +20,7 @@ import com.mccal.folio.market.PackageInstaller
 
 /**
  * What happened before a problem, kept only on the phone (shared only if you choose to): Android's own record of why
- * Folio stopped (freezes, native crashes, being closed for memory), a note when the phone restarted while Folio was on
+ * Folio stopped (freezes, native crashes, being closed for memory), a note when the phone restarted while AiraOS was on
  * screen, and a short trail of recent events. No notifications, app names you haven't chosen, or anything you typed.
  */
 internal object Diagnostics {
@@ -110,7 +110,7 @@ internal object Diagnostics {
     fun onStart(context: Context) {
         runCatching { recordExits(context) }
         runCatching { recordRestart(context) }
-        event("Folio started")
+        event("AiraOS started")
     }
 
     private fun previousTrail(context: Context) =
@@ -130,7 +130,7 @@ internal object Diagnostics {
             val trace = if (exit.reason == ApplicationExitInfo.REASON_ANR)
                 runCatching { exit.traceInputStream?.bufferedReader()?.use { it.readText().take(TRACE_LIMIT) } }.getOrNull() else null
             CrashLog.save(context, "exit", buildString {
-                appendLine("Folio ${label(exit.reason)}")
+                appendLine("AiraOS ${label(exit.reason)}")
                 appendLine("When: ${format(exit.timestamp)}")
                 appendLine(CrashLog.environment(context))
                 appendLine("Reason: ${exit.description ?: label(exit.reason)} (status ${exit.status}, importance ${exit.importance})")
@@ -152,10 +152,10 @@ internal object Diagnostics {
         // screen leads to. Ordinary restarts hours later aren't recorded.
         if (!prefs.getBoolean(VISIBLE, false) || lastSeen <= 0 || bootedAt - lastSeen !in 0..RESTART_WINDOW_MS) return
         CrashLog.save(context, "restart", buildString {
-            appendLine("Phone restarted while Folio was on screen")
-            appendLine("Folio last seen: ${format(lastSeen)}; phone started again: ${format(bootedAt)}")
+            appendLine("Phone restarted while AiraOS was on screen")
+            appendLine("AiraOS last seen: ${format(lastSeen)}; phone started again: ${format(bootedAt)}")
             appendLine(CrashLog.environment(context))
-            appendLine("Android doesn't tell apps why a phone restarted. If you restarted it because Folio stopped responding, please say so in your report.")
+            appendLine("Android doesn't tell apps why a phone restarted. If you restarted it because AiraOS stopped responding, please say so in your report.")
             previousTrail(context)?.let { appendLine(); appendLine("Before it:"); append(it) }
         })
     }
@@ -194,7 +194,7 @@ internal object Diagnostics {
             // Developer options' Don't keep activities makes Home start over after every app, which reads like a Folio bug.
             "don't keep activities ${if (AndroidSettingsHelp.dontKeepActivities(context)) "on" else "off"}",
             "left page ${state?.optString("leftPage", "TODAY") ?: "?"}",
-            "wallpaper ${if (state?.optBoolean("systemWallpaper", false) == true) "Android" else "Folio"}",
+            "wallpaper ${if (state?.optBoolean("systemWallpaper", false) == true) "Android" else "AiraOS"}",
             "fold effect ${if (state?.optBoolean("foldEffect", true) != false) "on" else "off"}" +
                 " (Duet ${state?.optJSONObject("duet")?.optString("style")?.ifBlank { null } ?: "duo"}," +
                 " plays ${state?.optJSONObject("duet")?.optString("direction")?.ifBlank { null } ?: "both"})",
@@ -226,7 +226,7 @@ internal object Diagnostics {
     /** What Folio has learned about the hinge, as one line. */
     fun hingeSeen(context: Context): String {
         val learned = context.getSharedPreferences("folio", 0).getString("fold_hinge_capability", null)
-        return "Folio has seen the hinge as: ${learned?.lowercase() ?: "not moved yet"}"
+        return "AiraOS has seen the hinge as: ${learned?.lowercase() ?: "not moved yet"}"
     }
 
     /**
@@ -270,7 +270,7 @@ internal object Diagnostics {
         appendLine("  overlay version asked for: ${DiscoverClient.OVERLAY_VERSION}")
         val debuggable = context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0
         // The Google app logs "Only system and debuggable apps are allowed to connect" and answers anyone else with no binder.
-        appendLine("  this Folio is a debug build: ${if (debuggable) "yes" else "no"} (the Google app serves Discover only to system and debug apps)")
+        appendLine("  this AiraOS is a debug build: ${if (debuggable) "yes" else "no"} (the Google app serves Discover only to system and debug apps)")
         appendLine("  last attempt: ${DiscoverClient.lastResult}")
     }
 
@@ -295,12 +295,12 @@ internal object Diagnostics {
         val clockSource = WallpaperTone(primary = home?.firstOrNull(), fromAndroid = systemWallpaper,
             palette = palette?.takeIf { it.size >= 3 }?.let { SystemPalette(it[0], it[1], it[2]) }).colorSource()
         appendLine("Wallpaper:")
-        appendLine("  behind Home: ${if (systemWallpaper) "Android's wallpaper" else "Folio's background"}" +
-            " (a Folio picture is ${if (folioPictureSaved) "saved" else "not saved"})")
+        appendLine("  behind Home: ${if (systemWallpaper) "Android's wallpaper" else "AiraOS's background"}" +
+            " (an AiraOS picture is ${if (folioPictureSaved) "saved" else "not saved"})")
         appendLine("  Android's colors, home: ${text(home)}")
         appendLine("  Android's colors, lock: ${text(lock)}")
         appendLine("  system palette (accent 1, 2, 3 at 500): ${text(palette)}, theme color source: ${themeColorSource ?: "not set"}")
-        append("  Big Clock colors: " + if (!systemWallpaper) "from Folio's background" else when (clockSource) {
+        append("  Big Clock colors: " + if (!systemWallpaper) "from AiraOS's background" else when (clockSource) {
             WallpaperColorSource.ANDROID_COLORS -> "from Android's wallpaper colors"
             WallpaperColorSource.SYSTEM_PALETTE -> "from the system palette"
             WallpaperColorSource.NONE -> "none"
@@ -314,7 +314,7 @@ internal object Diagnostics {
      * Folio's own log lines (apps can only read their own). Built on demand, shown to you before it goes anywhere.
      */
     fun bundle(context: Context): String = buildString {
-        appendLine("Folio diagnostics (${format(System.currentTimeMillis())})")
+        appendLine("AiraOS diagnostics (${format(System.currentTimeMillis())})")
         appendLine(CrashLog.environment(context))
         appendLine()
         appendLine(processReport())
@@ -337,7 +337,7 @@ internal object Diagnostics {
         appendLine(trailText().ifBlank { "(none)" })
         CrashLog.reports(context).take(3).forEach { appendLine(); appendLine("---- ${it.name}"); appendLine(it.readText().take(12_000)) }
         appendLine()
-        appendLine("---- Folio log")
+        appendLine("---- AiraOS log")
         append(ownLog().takeLast(20_000))
     }.take(60_000)
 
@@ -461,7 +461,7 @@ internal object Diagnostics {
     suspend fun copy(context: Context) {
         val text = bundleOffMain(context)
         context.getSystemService(android.content.ClipboardManager::class.java)
-            ?.setPrimaryClip(ClipData.newPlainText("Folio diagnostics", text))
+            ?.setPrimaryClip(ClipData.newPlainText("AiraOS diagnostics", text))
     }
 
     private const val ASKED = "report_asked_name"
@@ -474,7 +474,7 @@ internal object Diagnostics {
     internal fun worthAsking(report: File): Boolean = when (report.name.substringBefore('-')) {
         "crash" -> true
         "exit" -> runCatching { report.useLines { it.firstOrNull() } }.getOrNull()?.let { first ->
-            first == "Folio ${label(ApplicationExitInfo.REASON_ANR)}" || first == "Folio ${label(ApplicationExitInfo.REASON_CRASH_NATIVE)}"
+            first == "AiraOS ${label(ApplicationExitInfo.REASON_ANR)}" || first == "AiraOS ${label(ApplicationExitInfo.REASON_CRASH_NATIVE)}"
         } == true
         else -> false
     }
@@ -522,7 +522,7 @@ internal object Diagnostics {
     private fun describe(result: InstallResult) = when (result) {
         is InstallResult.Installed -> "installed ${result.installed.version.text}" +
             (result.replaced?.let { " over ${it.version.text}" } ?: "")
-        is InstallResult.NeedsNewerFolio -> "needs a newer Folio (${result.missing.joinToString()})"
+        is InstallResult.NeedsNewerFolio -> "needs a newer AiraOS (${result.missing.joinToString()})"
         is InstallResult.NeedsHost -> "needs its tweak first (${result.tweaks.joinToString()})"
         is InstallResult.Failed -> "failed, ${result.reason.name}: ${result.message}"
     }
