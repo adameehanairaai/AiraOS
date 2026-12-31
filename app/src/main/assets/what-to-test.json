@@ -1,0 +1,218 @@
+{
+  "release": "0.7.0-beta.10",
+  "items": [
+    {
+      "id": "market-for-everyone",
+      "title": "The Market without a code",
+      "where": "Settings > Market",
+      "steps": [
+        "Open the Market. It should open without a supporter code. Get a tweak, a theme or a page effect, and check it works at once.",
+        "Tell us if a package page says something you do not understand before you tap Get."
+      ]
+    },
+    {
+      "id": "market-package-page",
+      "title": "A cleaner page for every tweak",
+      "where": "Market, any package",
+      "steps": [
+        "Open a few packages. Pictures come first (swipe them, tap one for full screen), then quick facts, then Information. It should say Foldables, Regular phones or both.",
+        "Set the largest font size and look again. Tell us if anything is cut off."
+      ]
+    },
+    {
+      "id": "market-update-notes",
+      "title": "Updates say what changed",
+      "where": "Market > Installed",
+      "steps": [
+        "Open a tweak that has an update. It should show the versions and one line of what is new. Tap Update.",
+        "On a tweak's page, look at Versions. Go back on an older one and check your settings stay as they were."
+      ]
+    },
+    {
+      "id": "market-installed-apps",
+      "title": "Apps from the Market are listed",
+      "where": "Market > Installed",
+      "steps": [
+        "Get an app from the Market, then open Installed. It should be listed there, and an update should show when one exists."
+      ]
+    },
+    {
+      "id": "market-mobile-data",
+      "title": "Warning on mobile data",
+      "where": "Market, with Wi-Fi off",
+      "steps": [
+        "Turn Wi-Fi off and tap Get on a package. The sheet should say you are on mobile data and about how much downloads.",
+        "Tap Cancel: it should wait for Wi-Fi. Tap Get on another: it should go ahead."
+      ]
+    },
+    {
+      "id": "market-blocked-install",
+      "title": "Blocked installs say why",
+      "where": "Market, an app that needs installing",
+      "steps": [
+        "Get an app. If Android blocks it because the developer is not verified, Folio should say so, and Software Update should not offer the same download again.",
+        "Skip this if nothing is blocked on your phone."
+      ]
+    },
+    {
+      "id": "market-fold-live",
+      "title": "Fold Live and Shizuku from the Market",
+      "where": "Market, search for Fold Live",
+      "steps": [
+        "Tap Get on Fold Live. Folio downloads it, checks the file and who signed it, then Android asks to install. Shizuku works the same way.",
+        "Tell us if the steps are unclear or the download fails."
+      ]
+    },
+    {
+      "id": "market-help-pages",
+      "title": "Requirements and ADB guides",
+      "where": "Market, a package with requirements",
+      "steps": [
+        "Each requirement line should say met or not met and how to fix it. In an ADB guide, tap Copy: it should say Copied.",
+        "On a Xiaomi, Redmi or POCO phone, the guide has an extra step."
+      ]
+    },
+    {
+      "id": "crash-reports-summary",
+      "title": "Crash reports show a summary",
+      "where": "Settings > General > Advanced > Crash Reports",
+      "steps": [
+        "If you have a saved report, read its short summary. Share Summary should send only those lines, and Delete should remove the report.",
+        "Tell us if the summary holds anything you would not want to share."
+      ]
+    },
+    {
+      "id": "standby2-settings",
+      "title": "StandBy 2's settings in five buttons",
+      "where": "Settings > Fold & Displays > StandBy > Customize StandBy",
+      "steps": [
+        "Clock, Color, Light, Night and Cards sit under the phone drawing, each with a short panel. Tap the clock on the drawing: its settings open.",
+        "Tap + beside the clock colors and mix your own. The drawing should change as you drag."
+      ]
+    },
+    {
+      "id": "standby2-edit-clock",
+      "title": "Change the clock in StandBy",
+      "where": "StandBy, on a charger",
+      "steps": [
+        "Hold the clock. Style, Font, Color and Size open beside it. Done saves; Cancel puts it back. Try it in two poses: each keeps its own clock.",
+        "Try it at night and in the screen saver too. Tell us if Folio closes."
+      ]
+    },
+    {
+      "id": "standby2-dim-clock",
+      "title": "A dim clock when left alone",
+      "where": "Customize StandBy > When you leave it alone",
+      "steps": [
+        "Choose Shows a dim clock, then leave the phone alone for a minute. The clock should go thin and dim. A touch should bring StandBy back.",
+        "Turn on the next alarm and the song, and check they show."
+      ]
+    },
+    {
+      "id": "standby2-tent-light",
+      "title": "A light under the tent",
+      "where": "Fold phones, from Home",
+      "steps": [
+        "With the phone open on Home, fold it into a tent on a table. The table should light and the clock move to the cover. Slide up or down on the cover's clock to dim it.",
+        "Tap the lamp on the cover to turn the light off and on. Tell us if Folio closes as you fold."
+      ]
+    },
+    {
+      "id": "standby2-alarm-buttons",
+      "title": "Snooze and Stop in StandBy",
+      "where": "StandBy, with an alarm",
+      "steps": [
+        "Set an alarm a minute away in your clock app and leave the phone in StandBy. Snooze and Stop should show under the clock and work on your alarm.",
+        "This needs StandBy 2 and notification access."
+      ]
+    },
+    {
+      "id": "standby2-calls",
+      "title": "Answer a call from StandBy",
+      "where": "StandBy, with a call",
+      "steps": [
+        "Call the phone while it is in StandBy. The caller shows beside the clock with Decline and Accept. Try both.",
+        "Tell us if Android's own call pop-up covers them."
+      ]
+    },
+    {
+      "id": "standby2-night-cards",
+      "title": "Night hours and cards",
+      "where": "Customize StandBy > Night and Cards",
+      "steps": [
+        "Pick your own night hours. Under Cards, Up Next and Month and battery should have their own switches.",
+        "Turn on AM and PM and check it shows beside the date on a 12-hour phone."
+      ]
+    },
+    {
+      "id": "standby-teach-stand",
+      "title": "Teach StandBy your stand",
+      "where": "Settings > Fold & Displays > StandBy",
+      "steps": [
+        "Tap Teach StandBy your stand, put the phone on the stand and let go. It buzzes when done. StandBy should now start at that angle while charging."
+      ]
+    },
+    {
+      "id": "fold-actions",
+      "title": "Do something when you fold",
+      "where": "Settings > Gestures & Actions > Folding, on a fold phone",
+      "steps": [
+        "Pick an action for opening, closing and half-folding the phone, then do each one.",
+        "Tell us if an action runs at the wrong time."
+      ]
+    },
+    {
+      "id": "harborline-cabinet",
+      "title": "Harborline and Cabinet",
+      "where": "Settings > Tweaks > Harborline, then Cabinet",
+      "steps": [
+        "Slide along the dock. Icons should move apart as they grow and the app's name shows beside its icon. Reach sets how many grow.",
+        "In Cabinet, choose and drag its parts into order, then turn on Screen time."
+      ]
+    },
+    {
+      "id": "palette-afterglow",
+      "title": "Palette and Afterglow",
+      "where": "Settings > Tweaks > Palette, then Afterglow",
+      "steps": [
+        "In Palette, pick Subtle, Balanced and Rich and watch the phone drawing. Pick a color for one app.",
+        "In Afterglow, play a song and check the album's color shows. Change its strength."
+      ]
+    },
+    {
+      "id": "flipbook-previews",
+      "title": "Flipbook's effects move",
+      "where": "Settings > Tweaks > Flipbook",
+      "steps": [
+        "Each page effect has a small, slow preview beside its name. Try the strength slider: the previews should follow.",
+        "With Reduce Motion on, the previews should stay still until you press play."
+      ]
+    },
+    {
+      "id": "fewer-jumps",
+      "title": "Fewer jumps around Folio",
+      "where": "Market, What to Test and edit mode",
+      "steps": [
+        "Open the Market's Installed list and review sheet, this page, and Home's edit mode. Each should glide or fade, not jump.",
+        "With Reduce Motion on, nothing should grow or slide."
+      ]
+    },
+    {
+      "id": "refused-permissions",
+      "title": "Refused permissions",
+      "where": "Settings, a row that needs a permission",
+      "steps": [
+        "Refuse Location, Contacts or Calendar until Android stops asking. Tapping the row again should open Folio's page in Android Settings."
+      ]
+    },
+    {
+      "id": "setup-home-apps",
+      "title": "Setup: Your Home apps",
+      "where": "Open the New Setup below",
+      "steps": [
+        "Tick some apps. The grid should change at once. Then tap Skip."
+      ],
+      "action": "setup"
+    }
+  ]
+}
