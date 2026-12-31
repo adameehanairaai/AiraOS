@@ -339,7 +339,7 @@ dependencies {
     implementation("dev.rikka.shizuku:provider:13.1.5")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.json:json:20260814") // real org.json for StatusStyle round-trip tests
+    testImplementation("org.json:json:20261213") // real org.json for StatusStyle round-trip tests
     // Renders Compose on the JVM, so a screen can be checked without a phone attached.
     testImplementation("org.robolectric:robolectric:4.17")
     // runTest, so the Market's network calls can be tested without a real dispatcher.
